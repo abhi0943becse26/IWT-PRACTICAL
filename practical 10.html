@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Accessible college student portal for courses, attendance and feedback.">
+
+    <title>CampusConnect - Student Portal</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f3f5fa;
+            color: #222;
+            line-height: 1.6;
+        }
+
+        /* Skip Navigation */
+        .skip-link {
+            position: absolute;
+            top: -50px;
+            left: 10px;
+            background: white;
+            color: #172554;
+            padding: 10px;
+            z-index: 100;
+        }
+
+        .skip-link:focus {
+            top: 10px;
+        }
+
+        /* Keyboard Focus */
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 3px solid #f59e0b;
+            outline-offset: 3px;
+        }
+
+        /* Header */
+        header {
+            background: #172554;
+            color: white;
+            padding: 20px 5%;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+            color: #bfdbfe;
+        }
+
+        /* Main */
+        main {
+            padding: 30px 5%;
+        }
+
+        .welcome {
+            background: #1d4ed8;
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            margin-bottom: 10px;
+        }
+
+        /* Dashboard */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+
+        .card h2 {
+            color: #172554;
+            font-size: 20px;
+        }
+
+        .card p {
+            color: #1d4ed8;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        /* Sections */
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border: 1px solid #ddd;
+        }
+
+        .section h2 {
+            color: #172554;
+            margin-bottom: 15px;
+        }
+
+        /* Table */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #dbeafe;
+            color: #172554;
+        }
+
+        /* Buttons */
+        button {
+            background: #1d4ed8;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #172554;
+        }
+
+        /* Forms */
+        form {
+            max-width: 500px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border: 1px solid #777;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .required-text {
+            font-size: 14px;
+            color: #444;
+        }
+
+        /* Feedback */
+        #feedbackMessage {
+            display: none;
+            background: #dcfce7;
+            color: #14532d;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 5px;
+        }
+
+        /* Footer */
+        footer {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 700px) {
+
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            main {
+                padding: 20px 4%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Skip Link -->
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <!-- Semantic Header -->
+    <header>
+
+        <div class="header-content">
+
+            <h1>CampusConnect</h1>
+
+            <!-- Accessible Navigation -->
+            <nav aria-label="Main navigation">
+
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#attendance">Attendance</a></li>
+                    <li><a href="#notices">Notices</a></li>
+                    <li><a href="#feedback">Feedback</a></li>
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+
+        <!-- Welcome Section -->
+        <section class="welcome" id="home">
+
+            <h2>Welcome to Student Portal!</h2>
+
+            <p>
+                Manage your courses, attendance and academic
+                activities from one place.
+            </p>
+
+            <button type="button" onclick="showMessage('Welcome to CampusConnect!')">
+                Explore Dashboard
+            </button>
+
+        </section>
+
+        <!-- Dashboard -->
+        <section aria-label="Student dashboard">
+
+            <div class="cards">
+
+                <article class="card">
+                    <h2>Total Courses</h2>
+                    <p>5</p>
+                </article>
+
+                <article class="card">
+                    <h2>Attendance</h2>
+                    <p>85%</p>
+                </article>
+
+                <article class="card">
+                    <h2>CGPA</h2>
+                    <p>8.5</p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Courses -->
+        <section class="section" id="courses">
+
+            <h2>My Courses</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <caption>List of enrolled courses</caption>
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Course Name</th>
+                            <th scope="col">Course Code</th>
+                            <th scope="col">Faculty</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Web Technology</td>
+                            <td>IWT101</td>
+                            <td>Mr. Sharma</td>
+                        </tr>
+
+                        <tr>
+                            <td>Programming in C</td>
+                            <td>C101</td>
+                            <td>Ms. Verma</td>
+                        </tr>
+
+                        <tr>
+                            <td>Mathematics</td>
+                            <td>M101</td>
+                            <td>Mr. Kumar</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Attendance -->
+        <section class="section" id="attendance">
+
+            <h2>Attendance Details</h2>
+
+            <p>Your current attendance is 85%.</p>
+
+            <button type="button"
+                onclick="showMessage('Attendance details are updated!')">
+                Check Attendance
+            </button>
+
+        </section>
+
+        <!-- Notices -->
+        <section class="section" id="notices">
+
+            <h2>Latest Notices</h2>
+
+            <article>
+                <h3>Examination Notice</h3>
+                <p>CAT examination schedule has been released.</p>
+            </article>
+
+            <article>
+                <h3>Assignment Notice</h3>
+                <p>Last date for assignment submission is Friday.</p>
+            </article>
+
+            <article>
+                <h3>College Event</h3>
+                <p>College cultural fest registration is open.</p>
+            </article>
+
+        </section>
+
+        <!-- Feedback Form -->
+        <section class="section" id="feedback">
+
+            <h2>Student Feedback Form</h2>
+
+            <p class="required-text">
+                All fields are required.
+            </p>
+
+            <form id="feedbackForm">
+
+                <label for="studentName">Student Name</label>
+
+                <input
+                    type="text"
+                    id="studentName"
+                    name="studentName"
+                    placeholder="Enter your name"
+                    autocomplete="name"
+                    required
+                >
+
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+                >
+
+                <label for="subject">Select Subject</label>
+
+                <select id="subject" name="subject" required>
+
+                    <option value="">Choose a subject</option>
+                    <option value="course">Course Related</option>
+                    <option value="attendance">Attendance Related</option>
+                    <option value="technical">Technical Issue</option>
+                    <option value="other">Other</option>
+
+                </select>
+
+                <label for="feedbackText">Your Feedback</label>
+
+                <textarea
+                    id="feedbackText"
+                    name="feedbackText"
+                    placeholder="Write your feedback here"
+                    required
+                ></textarea>
+
+                <button type="submit">
+                    Submit Feedback
+                </button>
+
+            </form>
+
+            <!-- Screen Reader Feedback -->
+            <div
+                id="feedbackMessage"
+                role="status"
+                aria-live="polite"
+                tabindex="-1">
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+
+        <p>© 2026 CampusConnect Student Portal</p>
+
+        <p>Accessible and user-friendly college portal.</p>
+
+    </footer>
+
+    <script>
+
+        // Display messages
+        function showMessage(message) {
+
+            const feedbackMessage =
+                document.getElementById("feedbackMessage");
+
+            feedbackMessage.textContent = message;
+            feedbackMessage.style.display = "block";
+
+            feedbackMessage.focus();
+        }
+
+        // Feedback Form Submission
+        document.getElementById("feedbackForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const studentName =
+                document.getElementById("studentName").value;
+
+            showMessage(
+                "Thank you " + studentName +
+                "! Your feedback was submitted successfully."
+            );
+
+            this.reset();
+
+        });
+
+    </script>
+
+</body>
+</html>
