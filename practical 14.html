@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Responsive Food Menu</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        header {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: stretch;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 30px;
+        }
+
+        .food-card {
+            background-color: white;
+            width: 250px;
+            flex-grow: 1;
+            flex-shrink: 1;
+            flex-basis: 220px;
+            max-width: 300px;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        }
+
+        .food-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .food-card h2 {
+            color: #333;
+        }
+
+        .food-card p {
+            color: #666;
+        }
+
+        .price {
+            color: green;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        button {
+            background-color: #ff5722;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #d84315;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            .menu {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .food-card {
+                width: 100%;
+                max-width: 350px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Food Paradise</h1>
+        <p>Delicious Food, Great Taste!</p>
+    </header>
+
+    <section class="menu">
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500" alt="Delicious Pizza">
+            <h2>Pizza</h2>
+            <p>Cheesy and delicious pizza.</p>
+            <div class="price">₹199</div>
+            <button>Order Now</button>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500" alt="Fresh Burger">
+            <h2>Burger</h2>
+            <p>Fresh and tasty burger.</p>
+            <div class="price">₹149</div>
+            <button>Order Now</button>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=500" alt="Pasta dish">
+            <h2>Pasta</h2>
+            <p>Creamy white sauce pasta.</p>
+            <div class="price">₹179</div>
+            <button>Order Now</button>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500" alt="Grilled sandwich">
+            <h2>Sandwich</h2>
+            <p>Healthy and crispy sandwich.</p>
+            <div class="price">₹99</div>
+            <button>Order Now</button>
+        </div>
+
+    </section>
+
+</body>
+</html>

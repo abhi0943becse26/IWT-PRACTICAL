@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Creative College Website</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        /* Header */
+        header {
+            background-color: #172554;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        header h1::after {
+            content: " ★";
+            color: yellow;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #2563eb;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+            font-size: 18px;
+        }
+
+        /* Pseudo-class: Hover */
+        nav a:hover {
+            color: yellow;
+            text-decoration: underline;
+        }
+
+        /* Main section */
+        .container {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .container h2::before {
+            content: "📚 ";
+        }
+
+        .container h2::after {
+            content: " 📚";
+        }
+
+        /* Cards */
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background-color: white;
+            width: 250px;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px #ccc;
+            transition: 0.3s;
+        }
+
+        /* Pseudo-class: Hover */
+        .card:hover {
+            transform: translateY(-8px);
+            background-color: #e0eaff;
+        }
+
+        /* Pseudo-element: Before */
+        .card h3::before {
+            content: "★ ";
+            color: orange;
+        }
+
+        /* Pseudo-element: After */
+        .card p::after {
+            content: " ✓";
+            color: green;
+        }
+
+        /* First child pseudo-class */
+        .card:first-child {
+            border: 2px solid blue;
+        }
+
+        /* Button */
+        button {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Active pseudo-class */
+        button:active {
+            background-color: darkblue;
+            transform: scale(0.95);
+        }
+
+        /* Focus pseudo-class */
+        input:focus {
+            border: 2px solid blue;
+            outline: none;
+            background-color: #eaf2ff;
+        }
+
+        input {
+            padding: 10px;
+            margin: 10px;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+
+        footer {
+            background-color: #172554;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>ABC College</h1>
+        <p>Learn Today, Lead Tomorrow</p>
+    </header>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Courses</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+    </nav>
+
+    <div class="container">
+
+        <h2>Our Courses</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Computer Science</h3>
+                <p>Learn programming and technology.</p>
+            </div>
+
+            <div class="card">
+                <h3>Artificial Intelligence</h3>
+                <p>Explore machine learning and AI.</p>
+            </div>
+
+            <div class="card">
+                <h3>Web Development</h3>
+                <p>Learn HTML, CSS and JavaScript.</p>
+            </div>
+
+        </div>
+
+        <h2>Contact Us</h2>
+
+        <form>
+            <input type="text" placeholder="Enter your name">
+            <br><br>
+            <button type="button">Submit</button>
+        </form>
+
+    </div>
+
+    <footer>
+        <p>© 2026 ABC College. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

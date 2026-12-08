@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABC College - Website Maintenance</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        nav {
+            background: #2563eb;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+        }
+
+        nav a:hover,
+        nav a:focus {
+            background: #172554;
+        }
+
+        main {
+            width: 90%;
+            max-width: 1100px;
+            margin: 25px auto;
+        }
+
+        section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+        }
+
+        h2 {
+            color: #172554;
+            margin-bottom: 15px;
+        }
+
+        .event-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .event-card {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 15px;
+            overflow: hidden;
+        }
+
+        .event-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .event-card h3 {
+            color: #2563eb;
+            margin-top: 10px;
+        }
+
+        .btn, button {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn:hover, button:hover {
+            background: #172554;
+        }
+
+        form {
+            max-width: 600px;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font: inherit;
+        }
+
+        :focus-visible {
+            outline: 3px solid orange;
+            outline-offset: 3px;
+        }
+
+        footer {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        footer a {
+            color: white;
+        }
+
+        @media (max-width: 900px) {
+            .event-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .event-container {
+                grid-template-columns: 1fr;
+            }
+
+            main {
+                width: 95%;
+            }
+
+            header h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>ABC College</h1>
+        <p>Learning Today, Leading Tomorrow</p>
+    </header>
+
+    <nav aria-label="Main Navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#events">Events</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <main>
+
+        <section id="home">
+            <h2>Welcome to ABC College</h2>
+            <p>
+                Welcome to our college event portal.
+                Discover exciting activities, competitions
+                and celebrations happening on campus.
+            </p>
+        </section>
+
+        <section id="about">
+            <h2>About Our College</h2>
+            <p>
+                ABC College provides quality education,
+                modern facilities and opportunities for
+                students to develop their skills.
+            </p>
+        </section>
+
+        <section id="events">
+            <h2>Upcoming Events</h2>
+
+            <div class="event-container">
+
+                <article class="event-card">
+                    <img src="https://placehold.co/600x350/172554/ffffff?text=Cultural+Fest"
+                         alt="Cultural festival" loading="lazy"
+                         width="600" height="350">
+                    <h3>Cultural Fest</h3>
+                    <p>Date: 15 December 2026</p>
+                    <p>Music, dance and cultural performances.</p>
+                    <a href="#contact" class="btn">Register Now</a>
+                </article>
+
+                <article class="event-card">
+                    <img src="https://placehold.co/600x350/2563eb/ffffff?text=Tech+Fest"
+                         alt="Technology festival" loading="lazy"
+                         width="600" height="350">
+                    <h3>Tech Fest</h3>
+                    <p>Date: 20 December 2026</p>
+                    <p>Coding competitions and technical activities.</p>
+                    <a href="#contact" class="btn">Register Now</a>
+                </article>
+
+                <article class="event-card">
+                    <img src="https://placehold.co/600x350/15803d/ffffff?text=Sports+Meet"
+                         alt="College sports event" loading="lazy"
+                         width="600" height="350">
+                    <h3>Sports Meet</h3>
+                    <p>Date: 25 December 2026</p>
+                    <p>Sports competitions and fitness activities.</p>
+                    <a href="#contact" class="btn">Register Now</a>
+                </article>
+
+            </div>
+        </section>
+
+        <section id="gallery">
+            <h2>College Gallery</h2>
+            <p>Explore our college activities and events.</p>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Us</h2>
+
+            <form onsubmit="submitForm(event)">
+
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name"
+                       placeholder="Enter your name" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email"
+                       placeholder="Enter your email" required>
+
+                <label for="message">Message</label>
+                <textarea id="message" name="message"
+                          rows="4" placeholder="Enter your message"
+                          required></textarea>
+
+                <button type="submit">Send Message</button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 ABC College. All Rights Reserved.</p>
+        <a href="#home">Back to Top</a>
+    </footer>
+
+    <script>
+        function submitForm(event) {
+            event.preventDefault();
+            alert("Your message has been submitted successfully!");
+            event.target.reset();
+        }
+    </script>
+
+</body>
+</html>

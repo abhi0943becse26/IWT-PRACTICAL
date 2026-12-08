@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Responsive News Portal</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            font-size: 1rem;
+        }
+
+        /* Header */
+        header {
+            background-color: #172554;
+            color: white;
+            padding: 2vh 4vw;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin: 0;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #1e40af;
+            display: flex;
+            justify-content: center;
+            gap: 3vw;
+            padding: 1rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        nav a:hover {
+            color: yellow;
+        }
+
+        /* Main Content */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 2rem auto;
+            display: flex;
+            gap: 2rem;
+        }
+
+        /* News Section */
+        .news {
+            flex: 3;
+        }
+
+        .news-card {
+            background-color: white;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 10px;
+        }
+
+        .news-card img {
+            width: 100%;
+            height: 30vh;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .news-card h2 {
+            color: #172554;
+            font-size: 1.5rem;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            flex: 1;
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            height: fit-content;
+        }
+
+        footer {
+            background-color: #172554;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        /* Tablet Breakpoint */
+        @media (max-width: 768px) {
+
+            .container {
+                flex-direction: column;
+            }
+
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+        }
+
+        /* Mobile Breakpoint */
+        @media (max-width: 480px) {
+
+            header h1 {
+                font-size: 1.5rem;
+            }
+
+            nav {
+                flex-direction: column;
+                align-items: center;
+                gap: 12px;
+            }
+
+            .container {
+                width: 95%;
+                margin: 1rem auto;
+            }
+
+            .news-card {
+                padding: 1rem;
+            }
+
+            .news-card h2 {
+                font-size: 1.2rem;
+            }
+
+            .news-card img {
+                height: 22vh;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Daily News Portal</h1>
+        <p>Your Daily Source of Information</p>
+    </header>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">National</a>
+        <a href="#">Sports</a>
+        <a href="#">Technology</a>
+        <a href="#">Entertainment</a>
+    </nav>
+
+    <div class="container">
+
+        <main class="news">
+
+            <article class="news-card">
+                <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?w=900" alt="Newspaper and news articles">
+
+                <h2>Latest National News</h2>
+
+                <p>
+                    Get the latest updates about important national
+                    events, government decisions and current affairs.
+                </p>
+            </article>
+
+            <article class="news-card">
+                <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=900" alt="People working with technology">
+
+                <h2>Technology Updates</h2>
+
+                <p>
+                    Explore the latest developments in technology,
+                    artificial intelligence and digital innovation.
+                </p>
+            </article>
+
+        </main>
+
+        <aside class="sidebar">
+            <h2>Trending News</h2>
+
+            <p>1. Latest Technology Updates</p>
+            <p>2. Sports News</p>
+            <p>3. Education Updates</p>
+            <p>4. Entertainment News</p>
+        </aside>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Daily News Portal. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
