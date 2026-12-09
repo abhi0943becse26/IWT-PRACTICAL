@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VILOCITYX - Find your perfect ride</title>
+<style>
+:root{--bg:#f4f5fb;--panel:#fff;--tx:#14162b;--mut:#6a6f8c;--line:#dfe2f0;--a:#ff4d2e;--b:#7c3aed;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0e1d;--panel:#161934;--tx:#f1f2ff;--mut:#9aa0c4;--line:#2a2e57}}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;overflow-x:hidden;position:relative}
+/* animated background orbs */
+body::before,body::after{content:"";position:fixed;width:340px;height:340px;border-radius:50%;filter:blur(80px);opacity:.35;z-index:0;pointer-events:none;animation:orb 14s ease-in-out infinite alternate}
+body::before{background:var(--b);top:-80px;right:-60px}
+body::after{background:var(--a);bottom:-100px;left:-80px;animation-delay:-7s}
+@keyframes orb{to{transform:translate(-60px,70px) scale(1.25)}}
+.app{max-width:780px;margin:0 auto;padding:22px 18px 50px;position:relative;z-index:1}
+.logo{font-size:2.1rem;font-weight:900;letter-spacing:3px;text-align:center;background:linear-gradient(90deg,var(--a),var(--b),var(--a));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite,drop .8s cubic-bezier(.2,1.4,.4,1)}
+@keyframes shine{to{background-position:200% center}}
+@keyframes drop{from{opacity:0;transform:translateY(-30px) scale(.8)}}
+.tag{text-align:center;color:var(--mut);margin:4px 0 8px;font-size:.95rem;animation:fade 1.2s}
+@keyframes fade{from{opacity:0}}
+/* road with driving vehicles */
+.road{position:relative;height:34px;margin-bottom:16px;border-bottom:3px dashed var(--line);overflow:hidden}
+.road span{position:absolute;bottom:2px;font-size:1.5rem;left:-10%;animation:drive 9s linear infinite}
+.road span:nth-child(2){animation-duration:13s;animation-delay:-5s;font-size:1.3rem}
+.road span:nth-child(3){animation-duration:7s;animation-delay:-2s}
+@keyframes drive{to{left:110%}}
+.screen{display:none;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px 22px;box-shadow:0 18px 50px rgba(20,20,60,.2)}
+.app:not(:has(.screen:target)) #login,.screen:target{display:block;animation:slide .6s cubic-bezier(.2,.9,.3,1)}
+@keyframes slide{from{opacity:0;transform:translateX(50px) scale(.97)}}
+.step{font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--a);font-weight:700}
+h1,h2{margin:6px 0;font-size:1.5rem}
+.sub{color:var(--mut);margin-bottom:18px;font-size:.95rem}
+.bar{height:6px;background:var(--line);border-radius:9px;margin:10px 0 18px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b));border-radius:9px;animation:grow 1s ease-out}
+@keyframes grow{from{width:0!important}}
+label.f{display:block;font-weight:600;font-size:.88rem;margin:14px 0 6px}
+input[type=email],input[type=tel]{width:100%;padding:14px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--tx);font-size:1rem;transition:.25s}
+input[type=email]:focus,input[type=tel]:focus{outline:none;border-color:var(--b);box-shadow:0 0 0 4px rgba(124,58,237,.25);transform:scale(1.015)}
+input:not(:placeholder-shown):valid{border-color:#22c55e}
+input:not(:placeholder-shown):invalid{border-color:#ef4444;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.hint{font-size:.78rem;color:var(--mut);margin-top:4px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.opt{position:relative;cursor:pointer;animation:pop .5s backwards}
+.opt:nth-child(2){animation-delay:.1s}.opt:nth-child(3){animation-delay:.2s}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.85)}}
+.opt input{position:absolute;opacity:0}
+.opt span{display:block;border:2px solid var(--line);border-radius:16px;padding:18px 12px;text-align:center;font-weight:700;transition:.25s;height:100%}
+.opt span em{display:block;font-size:2rem;font-style:normal;margin-bottom:6px;transition:.3s}
+.opt span small{display:block;color:var(--mut);font-weight:400;margin-top:4px;font-size:.78rem}
+.opt:hover span{transform:translateY(-5px) rotate(-1deg);border-color:var(--b)}
+.opt:hover em{transform:scale(1.25) rotate(8deg)}
+.opt input:checked+span{border-color:var(--a);background:linear-gradient(135deg,rgba(255,77,46,.16),rgba(124,58,237,.18));box-shadow:0 8px 24px rgba(255,77,46,.28);animation:chosen .45s}
+.opt input:checked+span em{animation:bounce .8s}
+@keyframes chosen{50%{transform:scale(1.07)}}
+@keyframes bounce{30%{transform:translateY(-12px) scale(1.2)}60%{transform:translateY(0)}80%{transform:translateY(-5px)}}
+.opt input:focus-visible+span{outline:3px solid var(--b)}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:24px;gap:10px}
+.btn{display:inline-block;padding:13px 26px;border-radius:999px;background:linear-gradient(90deg,var(--a),var(--b));color:#fff;text-decoration:none;font-weight:700;border:0;font-size:1rem;cursor:pointer;transition:.25s;animation:glow 2.2s infinite}
+@keyframes glow{50%{box-shadow:0 0 0 9px rgba(255,77,46,0),0 6px 24px rgba(124,58,237,.5)}0%,100%{box-shadow:0 0 0 0 rgba(255,77,46,.5)}}
+.btn:hover{transform:scale(1.07)}
+.back{color:var(--mut);text-decoration:none;font-weight:600;transition:.2s}.back:hover{color:var(--a);transform:translateX(-4px)}
+.btn.full{width:100%;text-align:center;margin-top:20px}
+.app:has(#email:invalid) #go,.app:has(#phone:invalid) #go,
+.app:not(:has([name=type]:checked)) #n1,.app:not(:has([name=ppl]:checked)) #n2,.app:not(:has([name=bud]:checked)) #n3,
+.app:not(:has([name=need]:checked)) #n4,.app:not(:has([name=fuel]:checked)) #n5{pointer-events:none;opacity:.35;filter:grayscale(1);animation:none}
+.bk{display:none}
+.app:has(#t-bike:checked) .bk{display:block}.app:has(#t-bike:checked) .cr{display:none}
+.app:not(:has(#t-bike:checked)) .cr{display:block}
+/* results: 3 picks per match */
+.card{display:block;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:18px;padding:18px 18px 18px 84px;margin-top:14px;background:linear-gradient(135deg,rgba(255,77,46,.08),rgba(124,58,237,.1));animation:rise .7s cubic-bezier(.2,.9,.3,1) backwards;transition:.3s}
+.card:nth-of-type(3n+2){animation-delay:.18s}.card:nth-of-type(3n){animation-delay:.36s}
+@keyframes rise{from{opacity:0;transform:translateY(40px) rotateX(25deg)}}
+.card::before{position:absolute;left:18px;top:50%;margin-top:-26px;font-size:2.8rem;animation:float 3s ease-in-out infinite}
+.car::before{content:"🚗"}.bike::before{content:"🏍️"}
+@keyframes float{50%{transform:translateY(-8px) rotate(-6deg)}}
+.card::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-20deg);animation:sweep 4.5s infinite}
+@keyframes sweep{60%,100%{left:130%}}
+.card:hover{transform:translateY(-5px) scale(1.02);border-color:var(--a);box-shadow:0 14px 34px rgba(255,77,46,.25)}
+.rk{position:absolute;right:14px;top:12px;font-size:.7rem;font-weight:800;color:var(--b);letter-spacing:1px}
+.card h3{font-size:1.15rem}
+.pr{color:var(--a);font-weight:800;margin-top:2px}
+.card p{margin-top:5px;color:var(--mut);font-size:.9rem;line-height:1.45}
+.fu{margin-top:10px;display:flex;gap:7px;flex-wrap:wrap}
+.fu b{font-size:.72rem;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mut);transition:.3s}
+.app:has(#f-petrol:checked) .fv-petrol,.app:has(#f-diesel:checked) .fv-diesel,.app:has(#f-ev:checked) .fv-ev{background:#22c55e;border-color:#22c55e;color:#fff;animation:ping 1.6s infinite}
+@keyframes ping{50%{box-shadow:0 0 0 6px rgba(34,197,94,.0)}0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}}
+.app:has(#t-car:checked) .card:not(.car),.app:has(#t-bike:checked) .card:not(.bike),
+.app:has(#b-low:checked) .card:not(.low),.app:has(#b-mid:checked) .card:not(.mid),.app:has(#b-high:checked) .card:not(.high),
+.app:has(#n-city:checked) .card:not(.city),.app:has(#n-fam:checked) .card:not(.fam),.app:has(#n-perf:checked) .card:not(.perf){display:none}
+.pn{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(124,58,237,.14);font-size:.9rem;animation:fade .8s}
+.app:has(#p1:checked) .pn1,.app:has(#p2:checked) .pn2,.app:has(#p3:checked) .pn3{display:block}
+.app:has(#t-bike:checked) .pn3 .xc,.app:has(#t-car:checked) .pn3 .xb{display:none}
+.note{margin-top:20px;font-size:.78rem;color:var(--mut);text-align:center}
+@media (max-width:480px){.card{padding-left:74px}.card::before{left:14px;font-size:2.4rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<form class="app" autocomplete="off">
+<div class="logo">VILOCITYX</div>
+<p class="tag">Cars &amp; bikes, matched to your life.</p>
+<div class="road"><span>🚗</span><span>🏍️</span><span>🚙</span></div>
+
+<section class="screen" id="login">
+<span class="step">Welcome</span>
+<h1>Sign in to start</h1>
+<p class="sub">Enter your email and phone number. This is a demo - nothing is stored.</p>
+<label class="f" for="email">Email ID</label>
+<input id="email" type="email" placeholder="you@example.com" required>
+<label class="f" for="phone">Phone number</label>
+<input id="phone" type="tel" placeholder="10-digit mobile number" pattern="[0-9]{10}" maxlength="10" required>
+<p class="hint">Button unlocks when both are valid.</p>
+<a class="btn full" id="go" href="#s-type">Login &amp; continue →</a>
+</section>
+
+<section class="screen" id="s-type">
+<span class="step">Step 1 of 5</span><div class="bar"><i style="width:20%"></i></div>
+<h2>What are you looking for?</h2><p class="sub">Pick your vehicle type.</p>
+<div class="opts">
+<label class="opt"><input type="radio" name="type" id="t-car"><span><em>🚗</em>Car</span></label>
+<label class="opt"><input type="radio" name="type" id="t-bike"><span><em>🏍️</em>Bike / Scooter</span></label>
+</div>
+<div class="nav"><a class="back" href="#login">← Back</a><a class="btn" id="n1" href="#s-people">Next →</a></div>
+</section>
+
+<section class="screen" id="s-people">
+<span class="step">Step 2 of 5</span><div class="bar"><i style="width:40%"></i></div>
+<h2>Who will be riding?</h2><p class="sub">How many people usually travel with you?</p>
+<div class="opts">
+<label class="opt"><input type="radio" name="ppl" id="p1"><span><em>🧍</em>Just me<small>1-2 people</small></span></label>
+<label class="opt"><input type="radio" name="ppl" id="p2"><span><em>👨‍👩‍👧</em>Small family<small>3-4 people</small></span></label>
+<label class="opt"><input type="radio" name="ppl" id="p3"><span><em>👨‍👩‍👧‍👦</em>Big group<small>5+ people</small></span></label>
+</div>
+<div class="nav"><a class="back" href="#s-type">← Back</a><a class="btn" id="n2" href="#s-budget">Next →</a></div>
+</section>
+
+<section class="screen" id="s-budget">
+<span class="step">Step 3 of 5</span><div class="bar"><i style="width:60%"></i></div>
+<h2>What&rsquo;s your budget?</h2><p class="sub">Approximate on-road spend.</p>
+<div class="opts">
+<label class="opt"><input type="radio" name="bud" id="b-low"><span><em>💰</em>Budget<small class="cr">Under ₹12 lakh</small><small class="bk">Under ₹1.2 lakh</small></span></label>
+<label class="opt"><input type="radio" name="bud" id="b-mid"><span><em>💎</em>Mid-range<small class="cr">₹12 - 30 lakh</small><small class="bk">₹1.2 - 3 lakh</small></span></label>
+<label class="opt"><input type="radio" name="bud" id="b-high"><span><em>👑</em>Premium<small class="cr">₹30 lakh +</small><small class="bk">₹3 lakh +</small></span></label>
+</div>
+<div class="nav"><a class="back" href="#s-people">← Back</a><a class="btn" id="n3" href="#s-need">Next →</a></div>
+</section>
+
+<section class="screen" id="s-need">
+<span class="step">Step 4 of 5</span><div class="bar"><i style="width:80%"></i></div>
+<h2>What do you need it for?</h2><p class="sub">Choose your main use.</p>
+<div class="opts">
+<label class="opt"><input type="radio" name="need" id="n-city"><span><em>🏙️</em>City commute<small>Daily, easy, efficient</small></span></label>
+<label class="opt"><input type="radio" name="need" id="n-fam"><span><em>🛋️</em>Family &amp; comfort<small>Space and long trips</small></span></label>
+<label class="opt"><input type="radio" name="need" id="n-perf"><span><em>⚡</em>Performance &amp; fun<small>Power and thrill</small></span></label>
+</div>
+<div class="nav"><a class="back" href="#s-budget">← Back</a><a class="btn" id="n4" href="#s-fuel">Next →</a></div>
+</section>
+
+<section class="screen" id="s-fuel">
+<span class="step">Step 5 of 5</span><div class="bar"><i style="width:100%"></i></div>
+<h2>Preferred fuel type?</h2><p class="sub">We&rsquo;ll highlight models that offer it.</p>
+<div class="opts">
+<label class="opt"><input type="radio" name="fuel" id="f-petrol"><span><em>⛽</em>Petrol<small>Smooth &amp; easy</small></span></label>
+<label class="opt"><input type="radio" name="fuel" id="f-diesel"><span><em>🛢️</em>Diesel<small>Torque &amp; mileage</small></span></label>
+<label class="opt"><input type="radio" name="fuel" id="f-ev"><span><em>🔋</em>Electric / Hybrid<small>Low running cost</small></span></label>
+</div>
+<div class="nav"><a class="back" href="#s-need">← Back</a><a class="btn" id="n5" href="#result">Show my matches 🚀</a></div>
+</section>
+
+<section class="screen" id="result">
+<span class="step">Your VILOCITYX matches</span>
+<h2>Top 3 picks for you</h2>
+<p class="sub">Green fuel tags match your preference.</p>
+<div class="pn pn1">🧍 Riding solo or as a pair - compact picks suit you best.</div>
+<div class="pn pn2">👨‍👩‍👧 Family of 3-4 - look for comfort, boot space and safety.</div>
+<div class="pn pn3">👨‍👩‍👧‍👦 5+ people - <span class="xc">a 6/7-seater like the Ertiga, Carens or Carnival fits best.</span><span class="xb">bikes seat only 2, so consider a car for the whole group.</span></div>
+
+<!-- CARS · budget · city -->
+<article class="card car low city"><span class="rk">#1</span><h3>Maruti Celerio</h3><p class="pr">₹5.6 - 7.2 L</p><p>Tiny, easy to park and super mileage.</p><div class="fu"><b class="fv-petrol">Petrol</b><b>CNG</b></div></article>
+<article class="card car low city"><span class="rk">#2</span><h3>Tata Tiago</h3><p class="pr">₹5 - 8.5 L (EV ≈ ₹8 - 12 L)</p><p>Solid build and a great-value electric variant.</p><div class="fu"><b class="fv-petrol">Petrol</b><b class="fv-ev">Electric</b></div></article>
+<article class="card car low city"><span class="rk">#3</span><h3>Hyundai Grand i10 Nios</h3><p class="pr">₹5.9 - 8.7 L</p><p>Peppy, feature-packed and refined for daily use.</p><div class="fu"><b class="fv-petrol">Petrol</b><b>CNG</b></div></article>
+<!-- low fam -->
+<article class="card car low fam"><span class="rk">#1</span><h3>Maruti Ertiga</h3><p class="pr">₹9 - 13 L</p><p>Seven seats and low running cost – the family classic.</p><div class="fu"><b class="fv-petrol">Petrol</b><b>CNG</b></div></article>
+<article class="card car low fam"><span class="rk">#2</span><h3>Maruti Dzire</h3><p class="pr">₹6.8 - 10 L</p><p>Comfortable sedan with a big boot and great efficiency.</p><div class="fu"><b class="fv-petrol">Petrol</b><b>CNG</b></div></article>
+<article class="card car low fam"><span class="rk">#3</span><h3>Tata Punch</h3><p class="pr">₹6 - 13 L</p><p>High seating, tough build and a safe family choice.</p><div class="fu"><b class="fv-petrol">Petrol</b><b>CNG</b><b class="fv-ev">Electric</b></div></article>
+<!-- low perf -->
+<article class="card car low perf"><span class="rk">#1</span><h3>Tata Altroz Racer</h3><p class="pr">₹9.5 - 11 L</p><p>Turbo hatch with sporty looks and a punchy drive.</p><div class="fu"><b class="fv-petrol">Petrol Turbo</b></div></article>
+<article class="card car low perf"><span class="rk">#2</span><h3>Hyundai i20 N Line</h3><p class="pr">₹10 - 12 L</p><p>Sharp handling, sporty cabin and a turbo option.</p><div class="fu"><b class="fv-petrol">Petrol</b></div></article>
+<article class="card car low perf"><span class="rk">#3</span><h3>Maruti Fronx Turbo</h3><p class="pr">₹9 - 13 L</p><p>Coupe-style crossover with a lively turbo engine.</p><div class="fu"><b class="fv-petrol">Petrol Turbo</b></div></article>
+<!-- mid city -->
+<article class="card car mid city"><span class="rk">#1</span><h3>Tata Nexon</h3><p class="pr">₹8 - 17 L</p><p>Compact SUV in every fuel type, top safety rating.</p><div class="fu"><b class="fv-petrol">Petrol</b><b class="fv-diesel">Diesel</b><b class="fv-ev">Electric</b></div></article>
+<article class="card car mid city"><span class="rk">#2</span><h3>Mahindra XUV 3XO</h3><p class="pr">₹8 - 15 L</p><p>Feature-loaded compact SUV with strong performance.</p><div class="fu"><b class="fv-petrol">Petrol</b><b class="fv-diesel">Diesel</b></div></article>
+<article class="card car mid city"><span class="rk">#3</span><h3>MG Windsor EV</h3><p class="pr">₹14 - 18 L</p><p>Spacious electric crossover with a lounge-like cabin.</p><div class="fu"><b class="fv-ev">Electric</b></div></article>
+<!-- mid fam -->
+<article class="card car mid fam"><span class="rk">#1</span><h3>Hyundai Creta</h3><p class="pr">₹11 - 20 L +</p><p>Spacious, comfortable and loved for long drives.</p><div class="fu"><b class="fv-petrol">Petrol</b><b class="fv-diesel">Diesel</b><b class="fv-ev">Electric</b></div></article>
+<article class="card car mid fam"><span class="rk">#2</span><h3>Mahindra XUV700</h3><p class="pr">₹14 - 25 L</p><p>Powerful 5/7-seater packed with safety tech.</p><div class="fu"><b class="fv-petrol">Petrol</b><b class="fv-diesel">Diesel</b></div></article>
+<article class="card car mid fam"><span class="rk">#3</span><h3>Toyota Innova Hycross</h3><p class="pr">₹19 - 30 L</p><p>Roomy 7/8-seater with excellent hybrid mileage.</p><div class="fu"><b class="fv-petrol">Petrol</b><b class="fv-ev">Hybrid</b></div></article>
+<!-- mid perf -->
+<article class="card car mid perf"><span class="rk">#1</span><h3>Skoda Slavia 1.5 TSI</h3><p class="pr">₹16 - 19 L</p><p>European handling with a punchy turbo engine.</p><div class="fu"><b class="fv-petrol">Petrol Turbo</b></div></article>
+<article class="card car mid perf"><span class="rk">#2</span><h3>VW Virtus GT</h3><p class="pr">₹15 - 19 L</p><p>Fun-to-drive sedan with tight, confident dynamics.</p><div class="fu"><b class="fv-petrol">Petrol Turbo</b></div></article>
+<article class="card car mid perf"><span class="rk">#3</span><h3>Mahindra Thar Roxx</h3><p class="pr">₹13 - 23 L</p><p>Go-anywhere off-roader with real road presence.</p><div class="fu"><b class="fv-petrol">Petrol</b><b class="fv-diesel">Diesel</b></div></article>
+<!-- high city -->
+<article class="card car high city"><span class="rk">#1</span><h3>Hyundai Ioniq 5</h3><p class="pr">≈ ₹46 L</p><p>Fast-charging premium EV – silent and futuristic.</p><div class="fu"><b class="fv-ev">Electric</b></div></article>
+<article class="card car high city"><span class="rk">#2</span><h3>BYD Seal</h3><p class="pr">₹41 - 53 L</p><p>Sleek electric sedan with big range and quick pace.</p><div class="fu"><b class="fv-ev">Electric</b></div></article>
+<article class="card car high city"><span class="rk">#3</span><h3>Mini Countryman Electric</h3><p class="pr">≈ ₹54 L</p><p>Premium compact EV with go-kart-like fun.</p><div class="fu"><b class="fv-ev">Electric</b></div></article>
+<!-- high fam -->
+<article class="card car high fam"><span class="rk">#1</span><h3>Kia Carnival</h3><p class="pr">≈ ₹63 L</p><p>Luxury MPV with captain seats for the whole family.</p><div class="fu"><b class="fv-diesel">Diesel</b></div></article>
+<article class="card car high fam"><span class="rk">#2</span><h3>Toyota Fortuner</h3><p class="pr">₹34 - 50 L</p><p>Commanding 7-seat SUV, tough and reliable anywhere.</p><div class="fu"><b class="fv-petrol">Petrol</b><b class="fv-diesel">Diesel</b></div></article>
+<article class="card car high fam"><span class="rk">#3</span><h3>Toyota Vellfire</h3><p class="pr">≈ ₹1.2 Cr</p><p>Ultra-luxury hybrid people-mover with lounge seating.</p><div class="fu"><b class="fv-ev">Hybrid</b></div></article>
+<!-- high perf -->
+<article class="card car high perf"><span class="rk">#1</span><h3>BMW 3 Series</h3><p class="pr">₹60 L +</p><p>The classic driver&rsquo;s sedan – sharp and balanced.</p><div class="fu"><b class="fv-petrol">Petrol</b><b class="fv-diesel">Diesel</b></div></article>
+<article class="card car high perf"><span class="rk">#2</span><h3>Mercedes-AMG A 35</h3><p class="pr">≈ ₹65 - 70 L</p><p>Hot-hatch fury with all-wheel-drive grip.</p><div class="fu"><b class="fv-petrol">Petrol</b></div></article>
+<article class="card car high perf"><span class="rk">#3</span><h3>Porsche 718 Cayman</h3><p class="pr">₹1.5 Cr +</p><p>Mid-engine sports car with legendary handling.</p><div class="fu"><b class="fv-petrol">Petrol</b></div></article>
+
+<!-- BIKES · budget · city -->
+<article class="card bike low city"><span class="rk">#1</span><h3>Honda Shine 125</h3><p class="pr">≈ ₹85,000</p><p>Reliable, fuel-sipping commuter, low upkeep.</p><div class="fu"><b class="fv-petrol">Petrol</b></div></article>
+<article class="card bike low city"><span class="rk">#2</span><h3>Hero Splendor+</h3><p class="pr">≈ ₹75,000</p><p>India&rsquo;s favourite mileage machine, easy to maintain.</p><div class="fu"><b class="fv-petrol">Petrol</b></div></article>
+<article class="card bike low city"><span class="rk">#3</span><h3>Honda Activa 125</h3><p class="pr">≈ ₹90,000</p><p>Smooth, practical scooter for hassle-free rides.</p><div class="fu"><b class="fv-petrol">Petrol</b></div></article>
+<!-- low fam -->
+<article class="card bike low fam"><span class="rk">#1</span><h3>TVS Jupiter 125</h3><p class="pr">₹80,000 - 90,000</p><p>Comfy scooter with roomy under-seat storage.</p><div class="fu"><b class="fv-petrol">Petrol</b></div></article>
+<article class="card bike low fam"><span class="rk">#2</span><h3>Suzuki Access 125</h3><p class="pr">₹80,000 - 90,000</p><p>Silky engine and a comfortable seat for two.</p><div class="fu"><b class="fv-petrol">Petrol</b></div></article>
+<article class="card bike low fam"><span class="rk">#3</span><h3>Bajaj Freedom 125</h3><p class="pr">≈ ₹95,000 - 1.1 L</p><p>The world&rsquo;s first CNG bike – very low running cost.</p><div class="fu"><b>CNG</b><b class="fv-petrol">Petrol</b></div></article>
+<!-- low perf -->
+<article class="card bike low perf"><span class="rk">#1</span><h3>TVS Apache RTR 160</h3><p class="pr">≈ ₹1.2 L</p><p>Sporty, light, with sharp handling and great value.</p><div class="fu"><b class="fv-petrol">Petrol</b></div></article>
+<article class="card bike low perf"><span class="rk">#2</span><h3>Bajaj Pulsar N150</h3><p class="pr">≈ ₹1.2 L</p><p>Muscular looks with a punchy, fun engine.</p><div class="fu"><b class="fv-petrol">Petrol</b></div></article>
+<article class="card bike low perf"><span class="rk">#3</span><h3>Hero Xtreme 125R</h3><p class="pr">₹95,000 - 1 L</p><p>Aggressive styling with lively 125cc performance.</p><div class="fu"><b class="fv-petrol">Petrol</b></div></article>
+<!-- mid city -->
+<article class="card bike mid city"><span class="rk">#1</span><h3>Ather 450X</h3><p class="pr">₹1.4 - 1.8 L</p><p>Quick electric scooter with smart features.</p><div class="fu"><b class="fv-ev">Electric</b></div></article>
+<article class="card bike mid city"><span class="rk">#2</span><h3>TVS iQube</h3><p class="pr">₹1.0 -1.6 L</p><p>Dependable electric scooter with solid range.</p><div class="fu"><b class="fv-ev">Electric</b></div></article>
+<article class="card bike mid city"><span class="rk">#3</span><h3>Ola S1 Pro</h3><p class="pr">₹1.3 - 1.5 L</p><p>Feature-rich electric scooter with strong pickup.</p><div class="fu"><b class="fv-ev">Electric</b></div></article>
+<!-- mid fam -->
+<article class="card bike mid fam"><span class="rk">#1</span><h3>Ather Rizta</h3><p class="pr">₹1.1 - 1.6 L</p><p>Big, family-friendly electric scooter with huge storage.</p><div class="fu"><b class="fv-ev">Electric</b></div></article>
+<article class="card bike mid fam"><span class="rk">#2</span><h3>Royal Enfield Meteor 350</h3><p class="pr">≈ ₹2.1 L</p><p>Relaxed cruiser, plush for two on long rides.</p><div class="fu"><b class="fv-petrol">Petrol</b></div></article>
+<article class="card bike mid fam"><span class="rk">#3</span><h3>Honda H&rsquo;ness CB350</h3><p class="pr">≈ ₹2.1 L</p><p>Refined retro cruiser with a smooth engine.</p><div class="fu"><b class="fv-petrol">Petrol</b></div></article>
+<!-- mid perf -->
+<article class="card bike mid perf"><span class="rk">#1</span><h3>KTM Duke 250</h3><p class="pr">≈ ₹2.2 L</p><p>Lightweight street-fighter, serious pace and agility.</p><div class="fu"><b class="fv-petrol">Petrol</b></div></article>
+<article class="card bike mid perf"><span class="rk">#2</span><h3>Yamaha MT-15</h3><p class="pr">≈ ₹1.7 L</p><p>Naked-bike attitude with a rev-happy engine.</p><div class="fu"><b class="fv-petrol">Petrol</b></div></article>
+<article class="card bike mid perf"><span class="rk">#3</span><h3>TVS Apache RR 310</h3><p class="pr">≈ ₹2.8 L</p><p>Fully-faired track-ready sportbike for the road.</p><div class="fu"><b class="fv-petrol">Petrol</b></div></article>
+<!-- high city -->
+<article class="card bike high city"><span class="rk">#1</span><h3>Ultraviolette F77</h3><p class="pr">₹3 - 4 L</p><p>High-performance electric motorcycle for city thrills.</p><div class="fu"><b class="fv-ev">Electric</b></div></article>
+<article class="card bike high city"><span class="rk">#2</span><h3>BMW CE 04</h3><p class="pr">≈ ₹14 L</p><p>Futuristic premium electric maxi-scooter.</p><div class="fu"><b class="fv-ev">Electric</b></div></article>
+<article class="card bike high city"><span class="rk">#3</span><h3>Ducati Scrambler</h3><p class="pr">≈ ₹10 L</p><p>Stylish, easy-going Italian bike for the urban scene.</p><div class="fu"><b class="fv-petrol">Petrol</b></div></article>
+<!-- high fam -->
+<article class="card bike high fam"><span class="rk">#1</span><h3>Triumph Tiger Sport 660</h3><p class="pr">≈ ₹9 L</p><p>Comfortable touring bike for two, upright seating.</p><div class="fu"><b class="fv-petrol">Petrol</b></div></article>
+<article class="card bike high fam"><span class="rk">#2</span><h3>Royal Enfield Himalayan 450</h3><p class="pr">≈ ₹3 L</p><p>Adventure tourer built for long trips and rough roads.</p><div class="fu"><b class="fv-petrol">Petrol</b></div></article>
+<article class="card bike high fam"><span class="rk">#3</span><h3>BMW R 1300 GS</h3><p class="pr">≈ ₹21 L</p><p>The ultimate luxury adventure-touring machine.</p><div class="fu"><b class="fv-petrol">Petrol</b></div></article>
+<!-- high perf -->
+<article class="card bike high perf"><span class="rk">#1</span><h3>Kawasaki Ninja 650</h3><p class="pr">≈ ₹7.2 L</p><p>Smooth twin-cylinder sportbike, power plus usability.</p><div class="fu"><b class="fv-petrol">Petrol</b></div></article>
+<article class="card bike high perf"><span class="rk">#2</span><h3>Ducati Panigale V2</h3><p class="pr">≈ ₹17 L</p><p>Italian superbike beauty with razor-sharp handling.</p><div class="fu"><b class="fv-petrol">Petrol</b></div></article>
+<article class="card bike high perf"><span class="rk">#3</span><h3>Kawasaki Ninja ZX-10R</h3><p class="pr">≈ ₹19 L</p><p>Track-bred litre-class monster for pure speed.</p><div class="fu"><b class="fv-petrol">Petrol</b></div></article>
+
+<div class="nav"><a class="back" href="#s-fuel">← Back</a><a class="btn" href="#s-type">Change answers ↺</a></div>
+<p class="note">Prices are indicative ex-showroom figures and vary by city &amp; variant - confirm with a dealer.</p>
+</section>
+</form>
+</body>
+</html>
